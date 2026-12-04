@@ -50,7 +50,10 @@
       {{ content }}
       </div>
 
-      <div style="margin-top: 10px;"><a href="javascript:history.back()" class="back-link">← Back</a></div>
+      {% unless page.url == '/' %}
+      {% assign parts = page.url | split: '/' | pop %}
+      <div style="margin-top: 10px;"><a href="{{ parts | join: '/' | append: '/' | relative_url }}" class="back-link">← Back</a></div>
+      {% endunless %}
 
       </section>
       <footer>
